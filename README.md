@@ -2,11 +2,21 @@
 
 ## From a source page to the published guide
 
-This fork contains the Docusaurus site for ROBOTIS hardware and software. Page content, navigation and localized copies have different sources.
+Use this checkout to preview an English or Korean ROBOTIS guide before publication. A page, its sidebar entry and its translation can each change independently.
+
+> **Example** · If a new guide opens by URL but is missing from the menu, start with the sidebar. If only its Korean text is missing, check the localized copy.
+
+## How it works
+
+| Source by feature | What the code does |
+| --- | --- |
+| [Configure the site](docusaurus/docusaurus.config.ts) | Check the configured documentation routes and locales to see where a page should load. |
+| [Place a guide](docusaurus/sidebars.ts) | Find the relevant sidebar category and check the document ID or generated section. |
+| [Compare previews](docker-compose.dev.yml) | Mount the same checkout into the development container and compare English on port 5715 with Korean on 5716. |
 
 **Fork and contribution** · I wrote the [AI Worker GR00T and RL Token technical story](https://github.com/ROBOTIS-GIT/docs/pull/136), merged upstream. This fork’s default branch predates the article. To review the actual changes, open the merged diff or switch to `docs/ai-worker-gr00t-rl-training`.
 
-[`docusaurus.config.ts`](docusaurus/docusaurus.config.ts) · [`sidebars.ts`](docusaurus/sidebars.ts) · [`package.json`](docusaurus/package.json) · [`docker-compose.dev.yml`](docker-compose.dev.yml)
+[Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
@@ -20,6 +30,13 @@ flowchart TD
     C --> E["English preview · 5715"]
     C --> F["Korean preview · 5716"]
 ```
+
+<details>
+<summary>Source files</summary>
+
+[`docusaurus.config.ts`](docusaurus/docusaurus.config.ts) · [`sidebars.ts`](docusaurus/sidebars.ts) · [`package.json`](docusaurus/package.json) · [`docker-compose.dev.yml`](docker-compose.dev.yml)
+
+</details>
 
 ## Quick start
 
