@@ -16,11 +16,17 @@ Use this checkout to preview an English or Korean ROBOTIS guide before publicati
 
 **Fork and contribution** · I wrote the [AI Worker GR00T and RL Token technical story](https://github.com/ROBOTIS-GIT/docs/pull/136), merged upstream. This fork’s default branch predates the article. To review the actual changes, open the merged diff or switch to `docs/ai-worker-gr00t-rl-training`.
 
-[Architecture](#system-architecture) · [Quick start](#quick-start)
+[한국어 구조 설명](README.ko.md#시스템-아키텍처) · [Architecture](#system-architecture) · [Quick start](#quick-start)
 
 ## System architecture
 
-The development service mounts the local source and starts two locale-specific servers. A missing navigation item calls for a sidebar check. A missing translation calls for a locale check.
+[한국어](README.ko.md#시스템-아키텍처) · **English**
+
+Page content, sidebar placement and translation come from different files. Docusaurus combines the three into a site for each language.
+
+1. **Connect the page** · Pair the English source with its Korean translation. Site configuration defines locales and routes, while `sidebars.ts` controls where readers find the page.
+2. **Start previews** · Docker Compose mounts the local `docusaurus` directory. After the preparation script runs, the English and Korean servers read the same checkout with separate generated files.
+3. **Compare the results** · Inspect the same page on port 5715 for English and 5716 for Korean. A reachable page missing from navigation points to the sidebar. Missing Korean text points to the locale path. Previewing does not publish the site.
 
 ```mermaid
 flowchart TD
