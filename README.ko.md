@@ -8,9 +8,9 @@
 
 **한국어** · [English](README.md#system-architecture)
 
-ROBOTIS 안내 문서의 본문, 메뉴 위치, 번역은 서로 다른 파일에서 결정됩니다. Docusaurus가 이 세 입력을 모아 언어별 사이트를 만듭니다.
+두 개발 서버는 같은 문서 폴더를 읽고 언어별 결과를 따로 생성합니다. **영어 5715번과 한국어 5716번**에서 같은 페이지를 열어 번역 누락과 메뉴 연결 오류를 구분할 수 있습니다.
 
-[![ROBOTIS Docs · 같은 문서를 두 언어로 미리보기](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
+[![ROBOTIS Docs · 같은 문서의 영어·한국어 번역 확인](docs/architecture/system.ko.svg)](docs/architecture/system.ko.svg)
 
 <details>
 <summary>단계별 동작 설명</summary>

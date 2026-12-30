@@ -22,9 +22,9 @@ Use this checkout to preview an English or Korean ROBOTIS guide before publicati
 
 [한국어](README.ko.md#시스템-아키텍처) · **English**
 
-Page content, sidebar placement and translation come from different files. Docusaurus combines the three into a site for each language.
+Two development servers read the same source tree and generate separate outputs. Compare the same page on **port 5715 for English and 5716 for Korean** to distinguish a missing translation from a sidebar error.
 
-[![ROBOTIS Docs · Previewing one page in two languages](docs/architecture/system.svg)](docs/architecture/system.svg)
+[![ROBOTIS Docs · Previewing English and Korean documentation](docs/architecture/system.svg)](docs/architecture/system.svg)
 
 <details>
 <summary>How each step works</summary>
