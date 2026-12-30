@@ -24,9 +24,19 @@ Use this checkout to preview an English or Korean ROBOTIS guide before publicati
 
 Page content, sidebar placement and translation come from different files. Docusaurus combines the three into a site for each language.
 
+[![ROBOTIS Docs · Previewing one page in two languages](docs/architecture/system.svg)](docs/architecture/system.svg)
+
+<details>
+<summary>How each step works</summary>
+
 1. **Connect the page** · Pair the English source with its Korean translation. Site configuration defines locales and routes, while `sidebars.ts` controls where readers find the page.
 2. **Start previews** · Docker Compose mounts the local `docusaurus` directory. After the preparation script runs, the English and Korean servers read the same checkout with separate generated files.
 3. **Compare the results** · Inspect the same page on port 5715 for English and 5716 for Korean. A reachable page missing from navigation points to the sidebar. Missing Korean text points to the locale path. Previewing does not publish the site.
+
+</details>
+
+<details>
+<summary>View detailed flow · Mermaid</summary>
 
 ```mermaid
 flowchart TD
@@ -36,6 +46,8 @@ flowchart TD
     C --> E["English preview · 5715"]
     C --> F["Korean preview · 5716"]
 ```
+
+</details>
 
 <details>
 <summary>Source files</summary>
